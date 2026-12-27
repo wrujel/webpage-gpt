@@ -7,6 +7,9 @@ import Home from "./pages/home/Home";
 import NotFound from "./pages/notFound/NotFound";
 import "./App.css";
 
+const SignIn = lazy(() => import("./pages/auth/SignIn"));
+const SignUp = lazy(() => import("./pages/auth/SignUp"));
+const Account = lazy(() => import("./pages/account/Account"));
 const About = lazy(() => import("./pages/about/About"));
 const Robot = lazy(() => import("./pages/robot/Robot"));
 const CaseStudies = lazy(() => import("./pages/caseStudies/CaseStudies"));
@@ -36,6 +39,9 @@ const App = () => {
               <Route path="/case-studies" element={<CaseStudies />} />
               <Route path="/library" element={<Library />} />
               <Route path="/library/:slug" element={<LibraryArticle />} />
+              <Route path="/sign-in" element={<SignIn />} />
+              <Route path="/sign-up" element={<SignUp />} />
+              <Route path="/account" element={<Account />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <RouteScroll />

@@ -34,7 +34,9 @@ const Footer = () => {
               <li>For Everyone</li>
               <li>For Teams</li>
               <li>For Enterprises</li>
-              <li>GPT-Bot login</li>
+              <li>
+                <Link to="/sign-in">GPT-Bot login</Link>
+              </li>
               <li>Download</li>
             </ul>
           </div>

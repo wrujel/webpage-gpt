@@ -1,0 +1,77 @@
+.text-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.text-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.text-field__control {
+  display: flex;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.text-field__control:focus-within {
+  border-color: var(--accent-violet);
+  box-shadow: 0 0 0 1px var(--accent-violet);
+}
+
+.text-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.95rem 1.1rem;
+  border-radius: inherit;
+  background: none;
+  font-size: 1rem;
+  color: var(--color-heading);
+}
+
+/* the control above shows the focus */
+.text-field input:focus-visible {
+  outline: none;
+}
+
+.text-field__control button {
+  padding-inline: 1.1rem;
+  border-radius: inherit;
+  background: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.text-field__control button:hover {
+  color: var(--color-heading);
+}
+
+.text-field__note {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.text-field--invalid .text-field__control {
+  border-color: var(--accent-ember);
+}
+
+.text-field--invalid .text-field__note,
+.form-error {
+  color: var(--accent-ember);
+}
+
+.form-error {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* keep browser autofill from painting the field white */
+.text-field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-heading);
+  box-shadow: 0 0 0 100px #17161d inset;
+}

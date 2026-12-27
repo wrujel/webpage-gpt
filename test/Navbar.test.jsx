@@ -37,10 +37,14 @@ describe("Navbar", () => {
   it("renders links and sign actions", () => {
     renderAt(<Navbar />);
     expect(screen.getByRole("link", { name: "Home" })).toBeInTheDocument();
-    expect(screen.getByText("Sign in")).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Sign up" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute(
+      "href",
+      "/sign-in",
+    );
+    expect(screen.getByRole("link", { name: "Sign up" })).toHaveAttribute(
+      "href",
+      "/sign-up",
+    );
     expect(stCreate).toHaveBeenCalledOnce();
   });
 
