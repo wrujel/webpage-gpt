@@ -91,7 +91,8 @@
 
 .navbar__toggle {
   display: none;
-  cursor: pointer;
+  background: none;
+  line-height: 0;
 }
 
 .navbar__mobile {

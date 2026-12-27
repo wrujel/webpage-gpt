@@ -136,6 +136,13 @@
   min-width: 0;
 }
 
+.hero__rise {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
 .hero__float {
   position: relative;
   will-change: transform;

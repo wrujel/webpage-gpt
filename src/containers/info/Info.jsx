@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Link } from "react-router";
 import { Feature } from "../../components";
 import { useGSAP, reveals } from "../../lib/gsapSetup";
 import "./Info.css";
@@ -22,10 +23,10 @@ const Info = () => {
           <h2 className="info__heading" data-split>
             The possibilities are beyond your imagination
           </h2>
-          <a className="info__link" href="#blog" data-reveal>
+          <Link className="info__link" to="/#blog" data-reveal>
             Explore The Library
             <span aria-hidden="true">&rarr;</span>
-          </a>
+          </Link>
         </div>
 
         <div className="info__cards" data-reveal-group>

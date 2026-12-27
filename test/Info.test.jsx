@@ -1,11 +1,12 @@
 import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
+import { renderAt } from "./helpers/renderAt.jsx";
 import Info from "../src/containers/info/Info.jsx";
 
 describe("Info", () => {
   it("renders the intro and three cards", () => {
     globalThis.__reducedMotion = true; // reveals would hide targets at t=0
-    render(<Info />);
+    renderAt(<Info />);
     expect(
       screen.getByRole("heading", {
         name: /The possibilities are beyond your imagination/,

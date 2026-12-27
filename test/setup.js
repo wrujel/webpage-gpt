@@ -24,6 +24,14 @@ if (typeof window !== "undefined") {
     dispatchEvent: () => false,
   });
 
+  // jsdom only logs "not implemented" for scrollTo, and has no ResizeObserver
+  window.scrollTo = () => {};
+  window.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+
   // jsdom without pretendToBeVisual lacks rAF; gsap's ticker and
   // SoftAurora's render loop both need it.
   if (!window.requestAnimationFrame) {

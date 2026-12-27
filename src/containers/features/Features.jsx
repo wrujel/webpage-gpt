@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Link } from "react-router";
 import { Feature } from "../../components";
 import { useGSAP, reveals } from "../../lib/gsapSetup";
 import "./Features.css";
@@ -48,10 +49,10 @@ const Features = () => {
           The Future is Now and You Just Need to Realize It. Step into the
           Future Today and Make it Happen.
         </h2>
-        <a className="features__link" href="#blog" data-reveal>
+        <Link className="features__link" to="/#blog" data-reveal>
           Request Early Access to Get Started
           <span aria-hidden="true">&rarr;</span>
-        </a>
+        </Link>
       </div>
 
       <div className="features__grid" data-reveal-group>

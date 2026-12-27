@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { gsap, useGSAP, isReducedMotion } from "../../lib/gsapSetup";
+import { lockScroll } from "../../lib/smoothScroll";
 import "./Preloader.css";
 
 const Preloader = ({ onReveal }) => {
@@ -15,6 +16,7 @@ const Preloader = ({ onReveal }) => {
         return;
       }
 
+      const unlock = lockScroll();
       const counter = { value: 0 };
       const counterEl = scope.current.querySelector(".preloader__count");
 
@@ -44,7 +46,14 @@ const Preloader = ({ onReveal }) => {
           1.75,
         )
         // curtain lifts — hero intro starts now
-        .call(onReveal, null, 2)
+        .call(
+          () => {
+            unlock();
+            onReveal();
+          },
+          null,
+          2,
+        )
         .to(".preloader__panel--front", {
           yPercent: -100,
           duration: 0.9,
@@ -55,6 +64,8 @@ const Preloader = ({ onReveal }) => {
           { yPercent: -100, duration: 0.9, ease: "power4.inOut" },
           2.1,
         );
+
+      return unlock;
     },
     { scope },
   );

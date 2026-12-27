@@ -62,9 +62,8 @@ const Blog = () => {
             trigger: scope.current,
             start: "top top",
             end: () => `+=${getDistance()}`,
-            scrub: 1,
+            scrub: true, // Lenis already eases the scroll itself
             pin: true,
-            anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });
