@@ -13,7 +13,7 @@ describe("Footer", () => {
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Request Early Access" }),
+      screen.getByRole("link", { name: "Request Early Access" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Careers")).toBeInTheDocument();
   });

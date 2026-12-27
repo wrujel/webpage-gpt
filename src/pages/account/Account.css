@@ -15,7 +15,7 @@
 }
 
 .account__card {
-  max-width: 44rem;
+  position: relative;
   padding: 2.5rem;
   display: flex;
   flex-direction: column;
@@ -50,6 +50,15 @@
   overflow-wrap: anywhere;
   text-align: right;
   color: var(--color-heading);
+}
+
+/* leans in from the corner of the card */
+.account__robot {
+  align-self: center;
+  height: 11rem;
+  margin-bottom: -2.5rem;
+  object-fit: cover;
+  object-position: top;
 }
 
 .account__danger {

@@ -1,5 +1,5 @@
 import { Link, Navigate, useLocation } from "react-router";
-import { TextField } from "../../components";
+import { RobotLayout, TextField } from "../../components";
 import { signUp, useUser } from "../../lib/accounts";
 import { useForm } from "../../lib/useForm";
 import { usePageTitle } from "../../lib/usePageTitle";
@@ -9,7 +9,6 @@ import {
   checkName,
   checkNewPassword,
 } from "../../lib/validation";
-import AuthLayout from "./AuthLayout";
 
 const SignUp = () => {
   // other pages can hand over details they already have
@@ -33,7 +32,7 @@ const SignUp = () => {
   if (user) return <Navigate to={state?.from ?? "/account"} replace />;
 
   return (
-    <AuthLayout
+    <RobotLayout
       title="Create your account"
       intro={
         <>
@@ -45,7 +44,7 @@ const SignUp = () => {
       }
       says="Nice to meet you. What should I call you?"
     >
-      <form className="auth__form" onSubmit={submit} noValidate>
+      <form className="form" onSubmit={submit} noValidate>
         <TextField {...field("name")} label="Name" autoComplete="name" />
         <TextField
           {...field("email")}
@@ -68,12 +67,12 @@ const SignUp = () => {
         <button type="submit" className="button" disabled={pending}>
           Create account
         </button>
-        <p className="auth__note">
+        <p className="form-note">
           This is a demo. Your account stays in this browser, so please
           don&apos;t use a password you use elsewhere.
         </p>
       </form>
-    </AuthLayout>
+    </RobotLayout>
   );
 };
 

@@ -66,6 +66,12 @@
   color: var(--accent-ember);
 }
 
+.form-error {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--accent-ember);
+}
+
 /* film grain overlay */
 .app__grain {
   position: fixed;

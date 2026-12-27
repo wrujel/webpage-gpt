@@ -17,9 +17,9 @@ const Footer = () => {
         <h2 className="footer__heading" data-split>
           Do you want to step in to the future before others
         </h2>
-        <button type="button" className="footer__btn" data-reveal>
+        <Link to="/get-started" className="footer__btn" data-reveal>
           Request Early Access
-        </button>
+        </Link>
 
         <div className="footer__links" data-reveal-group>
           <div className="footer__brand">

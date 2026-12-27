@@ -79,6 +79,19 @@
   box-shadow: 0 0 32px rgba(178, 107, 255, 0.18);
 }
 
+/* the pill around it shows the focus */
+.hero__form input:focus-visible {
+  outline: none;
+}
+
+.hero__form-error {
+  margin-top: -1rem;
+}
+
+.hero__form-error:empty {
+  display: none;
+}
+
 .hero__form input {
   flex: 1;
   min-width: 0;
@@ -252,7 +265,8 @@
     order: 3;
   }
 
-  .hero__form {
+  .hero__form,
+  .hero__form-error {
     order: 4;
   }
 

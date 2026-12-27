@@ -1,9 +1,10 @@
 import PropTypes from "prop-types";
 import robot from "../../assets/ai_robot.png";
+import { finishes } from "./finishes";
 import "./FinishPicker.css";
 
 /** Radio group of robot finishes, each shown on the robot itself. */
-const FinishPicker = ({ finishes, value, onChange }) => (
+const FinishPicker = ({ value, onChange }) => (
   <fieldset className="finish-picker">
     <legend>Finish</legend>
     {finishes.map((finish) => (
@@ -25,13 +26,6 @@ const FinishPicker = ({ finishes, value, onChange }) => (
 );
 
 FinishPicker.propTypes = {
-  finishes: PropTypes.arrayOf(
-    PropTypes.shape({
-      id: PropTypes.string.isRequired,
-      name: PropTypes.string.isRequired,
-      filter: PropTypes.string.isRequired,
-    }),
-  ).isRequired,
   value: PropTypes.string.isRequired,
   onChange: PropTypes.func.isRequired,
 };
