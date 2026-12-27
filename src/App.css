@@ -41,6 +41,31 @@
   box-shadow: 0 12px 40px rgba(178, 107, 255, 0.35);
 }
 
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.button--quiet {
+  padding: 0.75rem 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-heading);
+  transition: border-color 0.25s ease;
+}
+
+.button--quiet:hover {
+  border-color: var(--color-heading);
+}
+
+.button--danger {
+  border-color: var(--accent-ember);
+  color: var(--accent-ember);
+}
+
 /* film grain overlay */
 .app__grain {
   position: fixed;

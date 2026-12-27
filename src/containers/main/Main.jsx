@@ -1,10 +1,12 @@
-import { useRef } from "react";
+import { Suspense, lazy, useRef } from "react";
 import PropTypes from "prop-types";
 import { gsap, useGSAP, SplitText, isReducedMotion } from "../../lib/gsapSetup";
 import people from "../../assets/people.png";
 import robot from "../../assets/ai_robot.png";
-import SoftAurora from "../../components/ui/SoftAurora";
 import "./Main.css";
+
+// decorative, so its WebGL code doesn't hold up the first paint
+const SoftAurora = lazy(() => import("../../components/ui/SoftAurora"));
 
 const phrases = [
   "Hi, I'm GPT-Bot — your new assistant.",
@@ -149,13 +151,15 @@ const Main = ({ booted }) => {
     <section className="hero" id="home" ref={scope}>
       {!isReducedMotion() && (
         <div className="hero__aurora" aria-hidden="true">
-          <SoftAurora
-            color1="#b26bff"
-            color2="#ff7b54"
-            brightness={0.55}
-            speed={0.6}
-            mouseInfluence={0}
-          />
+          <Suspense>
+            <SoftAurora
+              color1="#b26bff"
+              color2="#ff7b54"
+              brightness={0.55}
+              speed={0.6}
+              mouseInfluence={0}
+            />
+          </Suspense>
         </div>
       )}
       <div className="floor" aria-hidden="true">

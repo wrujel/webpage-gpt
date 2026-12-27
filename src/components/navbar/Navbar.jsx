@@ -7,6 +7,8 @@ import {
   useGSAP,
   isReducedMotion,
 } from "../../lib/gsapSetup";
+import { signOut, useUser } from "../../lib/accounts";
+import AccountMenu from "../accountMenu/AccountMenu";
 import "./Navbar.css";
 
 const Menu = () => (
@@ -31,22 +33,23 @@ const Menu = () => (
   </>
 );
 
-const Sign = () => (
-  <>
-    <ul>
-      <li>
-        <span>Sign in</span>
-      </li>
-      <li>
-        <button type="button">Sign up</button>
-      </li>
-    </ul>
-  </>
+const SignLinks = () => (
+  <ul>
+    <li>
+      <Link to="/sign-in">Sign in</Link>
+    </li>
+    <li>
+      <Link to="/sign-up" className="navbar__sign-up">
+        Sign up
+      </Link>
+    </li>
+  </ul>
 );
 
 const Navbar = () => {
   const [toggleMenu, setToggleMenu] = useState(false);
   const scope = useRef(null);
+  const user = useUser();
 
   // hide on scroll down, reveal on scroll up
   useGSAP(
@@ -104,7 +107,7 @@ const Navbar = () => {
           <Menu />
         </div>
         <div className="navbar__sign">
-          <Sign />
+          {user ? <AccountMenu user={user} /> : <SignLinks />}
         </div>
         <button
           type="button"
@@ -121,12 +124,25 @@ const Navbar = () => {
         </button>
       </nav>
       {toggleMenu && (
-        <div className="navbar__mobile">
-          <div onClick={() => setToggleMenu(false)}>
+        <div className="navbar__mobile" onClick={() => setToggleMenu(false)}>
+          <div>
             <Menu />
           </div>
           <div className="navbar__mobile-sign">
-            <Sign />
+            {user ? (
+              <ul>
+                <li>
+                  <Link to="/account">Your account</Link>
+                </li>
+                <li>
+                  <button type="button" onClick={signOut}>
+                    Sign out
+                  </button>
+                </li>
+              </ul>
+            ) : (
+              <SignLinks />
+            )}
           </div>
         </div>
       )}

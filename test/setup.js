@@ -43,4 +43,8 @@ if (typeof window !== "undefined") {
 
 afterEach(() => {
   cleanup();
+  if (typeof window !== "undefined") {
+    localStorage.clear();
+    window.dispatchEvent(new Event("storage")); // accounts re-reads it
+  }
 });

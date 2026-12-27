@@ -1,0 +1,66 @@
+.account {
+  min-height: 80vh;
+  padding-top: 11rem;
+}
+
+.account h1 {
+  overflow-wrap: anywhere;
+}
+
+.account__grid {
+  margin-block: 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1.5rem;
+}
+
+.account__card {
+  max-width: 44rem;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  background: var(--color-surface);
+}
+
+.account__card h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.account__card dl {
+  width: 100%;
+}
+
+.account__card dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.account__card dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+  color: var(--color-heading);
+}
+
+.account__danger {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  font-size: 0.9rem;
+}
+
+.account__confirm {
+  display: flex;
+  gap: 0.75rem;
+}
