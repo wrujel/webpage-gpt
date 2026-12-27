@@ -67,6 +67,11 @@
 - [x] Horizontally-scrolled blog filmstrip pinned to vertical scroll, with progress bar (desktop)
 - [x] Data-attribute reveal system — `data-split`, `data-reveal` and `data-reveal-group` wire any element into the scroll timeline
 - [x] Split-text line reveals, staggered card reveals and masked parallax images across all sections
+- [x] Pages for every nav item: What is GPT-Bot, The Robot (clickable parts diagram and finish picker), Case Studies and a Library with five full articles, plus a 404 page
+- [x] Get Started flow — the hero email form leads into three short steps and a simulated waiting-list place
+- [x] Simulated accounts — sign up, sign in, sign out and delete, kept only in the visitor's browser with salted PBKDF2 password hashes (a demo, not real authentication)
+- [x] Smooth scrolling with Lenis on GSAP's ticker — links to pinned sections land at their start, and Back returns to the previous position
+- [x] Client-side routing with lazy-loaded pages, and a Vercel rewrite so direct links work
 - [x] Fixed blur navbar that hides on scroll down / shows on scroll up
 - [x] Magnetic CTA button and cursor-follow glow cards
 - [x] Animated perspective grid floor (holodeck-style) in hero and footer, film-grain overlay, custom scrollbar and selection styling
@@ -74,38 +79,40 @@
 - [x] Fully responsive — pins and horizontal scroll disabled below 900px, `prefers-reduced-motion` respected
 - [x] Component-based architecture with reusable components
 - [x] ESLint 10 flat config with zero-warning enforcement
+- [x] Unit and component tests with Vitest and Testing Library
 
 ## Tech Stack
 
 - [React 19](https://react.dev/)
 - [Vite 8](https://vite.dev/)
-- [GSAP 3](https://gsap.com/) (ScrollTrigger, SplitText, @gsap/react)
+- [React Router](https://reactrouter.com/)
+- [GSAP 3](https://gsap.com/) (ScrollTrigger, SplitText, @gsap/react), with [Lenis](https://lenis.dev/) for smooth scrolling
 - [OGL](https://github.com/oframe/ogl)
 - [JavaScript (ES Modules)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 - [CSS3 (Custom Properties)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 - [React Icons](https://react-icons.github.io/react-icons/)
+- [Vitest](https://vitest.dev/)
 - [ESLint](https://eslint.org/)
-- [Bun](https://bun.sh/)
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ (or Bun)
-- bun (lockfile detected: `bun.lockb`)
+- [Node.js](https://nodejs.org/) 24
+- [pnpm](https://pnpm.io/) 11
 
 ### Installation
 
 ```bash
 git clone https://github.com/wrujel/webpage-gpt.git
 cd webpage-gpt
-bun install
+pnpm install
 ```
 
 ### Running locally
 
 ```bash
-bun run dev
+pnpm dev
 ```
 
 Open [http://localhost:5173](http://localhost:5173) with your browser to see the result.
@@ -113,16 +120,18 @@ Open [http://localhost:5173](http://localhost:5173) with your browser to see the
 ### Build
 
 ```bash
-bun run build
+pnpm build
 ```
 
-| Command           | Action                                       |
-| :---------------- | :------------------------------------------- |
-| `bun install`     | Installs dependencies                        |
-| `bun run dev`     | Starts local dev server at `localhost:5173`  |
-| `bun run build`   | Build your production site to `./dist/`      |
-| `bun run preview` | Preview your build locally, before deploying |
-| `bun run lint`    | Run ESLint to check code quality             |
+| Command              | Action                                       |
+| :------------------- | :------------------------------------------- |
+| `pnpm install`       | Installs dependencies                        |
+| `pnpm dev`           | Starts local dev server at `localhost:5173`  |
+| `pnpm build`         | Build your production site to `./dist/`      |
+| `pnpm preview`       | Preview your build locally, before deploying |
+| `pnpm lint`          | Run ESLint to check code quality             |
+| `pnpm test`          | Run the tests                                |
+| `pnpm test:coverage` | Run the tests with a coverage report         |
 
 ## Environment Variables
 
@@ -133,6 +142,8 @@ This project does not require any environment variables for basic usage.
 ```
 /
 ├── public/
+│   ├── favicon.svg
+│   └── screenshot.png
 ├── src/
 │   ├── assets/
 │   │   ├── ai_robot.png
@@ -143,12 +154,20 @@ This project does not require any environment variables for basic usage.
 │   │   ├── possibility.webp
 │   │   └── (brand logos)
 │   ├── components/
+│   │   ├── accountMenu/
+│   │   ├── arrowLink/
 │   │   ├── article/
 │   │   ├── brand/
 │   │   ├── cta/
+│   │   ├── faq/
 │   │   ├── feature/
+│   │   ├── finishPicker/
 │   │   ├── navbar/
+│   │   ├── pageHero/
 │   │   ├── preloader/
+│   │   ├── robotLayout/
+│   │   ├── routeScroll/
+│   │   ├── textField/
 │   │   ├── ui/
 │   │   │   └── SoftAurora.tsx
 │   │   └── index.js
@@ -161,16 +180,33 @@ This project does not require any environment variables for basic usage.
 │   │   ├── possibility/
 │   │   └── index.js
 │   ├── lib/
-│   │   └── gsapSetup.js
+│   │   ├── accounts.js
+│   │   ├── gsapSetup.js
+│   │   ├── reservation.js
+│   │   ├── smoothScroll.js
+│   │   └── (form, storage and title helpers)
+│   ├── pages/
+│   │   ├── about/
+│   │   ├── account/
+│   │   ├── auth/
+│   │   ├── caseStudies/
+│   │   ├── getStarted/
+│   │   ├── home/
+│   │   ├── library/
+│   │   ├── notFound/
+│   │   └── robot/
 │   ├── App.jsx
 │   ├── App.css
 │   ├── main.jsx
 │   └── index.css
+├── test/
 ├── index.html
 ├── eslint.config.js
 ├── package.json
-├── vite.config.js
-└── bun.lockb
+├── pnpm-lock.yaml
+├── vercel.json
+├── vite.config.ts
+└── vitest.config.ts
 ```
 
 ## Demo
