@@ -23,8 +23,10 @@
   margin: 0;
 }
 
-html {
-  scroll-behavior: smooth;
+/* keep the scrollbar's space while locked so nothing shifts on release */
+html.scroll-locked {
+  overflow: hidden;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -54,6 +56,11 @@ input {
 
 button {
   cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-violet);
+  outline-offset: 3px;
 }
 
 ul {

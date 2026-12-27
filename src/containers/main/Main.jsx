@@ -38,9 +38,10 @@ const Main = ({ booted }) => {
         .from(".hero__sub", { y: 28, autoAlpha: 0, duration: 0.7 }, "-=0.45")
         .from(".hero__form", { y: 28, autoAlpha: 0, duration: 0.7 }, "-=0.5")
         .from(".hero__people", { y: 20, autoAlpha: 0, duration: 0.6 }, "-=0.5")
-        // the robot rises into frame
+        // the robot rises into frame — on its own wrapper, because the scroll
+        // story below drives .hero__visual and both would fight over opacity
         .from(
-          ".hero__visual",
+          ".hero__rise",
           {
             y: 90,
             autoAlpha: 0,
@@ -106,10 +107,9 @@ const Main = ({ booted }) => {
           scrollTrigger: {
             trigger: scope.current,
             start: "top top",
-            end: "+=180%",
-            scrub: 1,
+            end: "+=140%",
+            scrub: true, // Lenis already eases the scroll itself
             pin: true,
-            anticipatePin: 1,
           },
         });
 
@@ -197,19 +197,21 @@ const Main = ({ booted }) => {
         </div>
 
         <div className="hero__visual">
-          <div className="hero__float">
-            <img
-              className="hero__robot"
-              src={robot}
-              alt="GPT-Bot, a floating assistant robot"
-            />
-            <div className="hero__bubble">
-              <p className="hero__bubble-text">
-                Hi, I&apos;m GPT-Bot — your new assistant.
-              </p>
+          <div className="hero__rise">
+            <div className="hero__float">
+              <img
+                className="hero__robot"
+                src={robot}
+                alt="GPT-Bot, a floating assistant robot"
+              />
+              <div className="hero__bubble">
+                <p className="hero__bubble-text">
+                  Hi, I&apos;m GPT-Bot — your new assistant.
+                </p>
+              </div>
             </div>
+            <div className="hero__shadow" aria-hidden="true" />
           </div>
-          <div className="hero__shadow" aria-hidden="true" />
         </div>
       </div>
     </section>

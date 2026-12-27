@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Link } from "react-router";
 import {
   gsap,
   useGSAP,
@@ -53,10 +54,10 @@ const Possibility = () => {
           of the time, automate your home, or simply have someone brilliant to
           talk to — GPT-Bot has you covered.
         </p>
-        <a className="possibility__link" href="#blog" data-reveal>
+        <Link className="possibility__link" to="/#blog" data-reveal>
           Request Early Access to Get Started
           <span aria-hidden="true">&rarr;</span>
-        </a>
+        </Link>
       </div>
     </section>
   );

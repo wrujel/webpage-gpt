@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { Link } from "react-router";
 import { RiMenu3Line, RiCloseLine } from "react-icons/ri";
 import {
   gsap,
@@ -12,19 +13,19 @@ const Menu = () => (
   <>
     <ul>
       <li>
-        <a href="#home">Home</a>
+        <Link to="/">Home</Link>
       </li>
       <li>
-        <a href="#info">What is GPT-Bot</a>
+        <Link to="/#info">What is GPT-Bot</Link>
       </li>
       <li>
-        <a href="#possibility">The Robot</a>
+        <Link to="/#possibility">The Robot</Link>
       </li>
       <li>
-        <a href="#features">Case Studies</a>
+        <Link to="/#features">Case Studies</Link>
       </li>
       <li>
-        <a href="#blog">Library</a>
+        <Link to="/#blog">Library</Link>
       </li>
     </ul>
   </>
@@ -51,25 +52,20 @@ const Navbar = () => {
   useGSAP(
     () => {
       if (isReducedMotion()) return;
+      let hidden = false;
       const st = ScrollTrigger.create({
         start: "top top",
         end: "max",
         onUpdate: (self) => {
-          if (self.direction === 1 && self.scroll() > 120) {
-            gsap.to(scope.current, {
-              yPercent: -140,
-              duration: 0.45,
-              ease: "power3.out",
-              overwrite: "auto",
-            });
-          } else {
-            gsap.to(scope.current, {
-              yPercent: 0,
-              duration: 0.45,
-              ease: "power3.out",
-              overwrite: "auto",
-            });
-          }
+          const hide = self.direction === 1 && self.scroll() > 120;
+          if (hide === hidden) return; // one tween per change, not per frame
+          hidden = hide;
+          gsap.to(scope.current, {
+            yPercent: hide ? -140 : 0,
+            duration: 0.45,
+            ease: "power3.out",
+            overwrite: "auto",
+          });
         },
       });
       return () => st.kill();
@@ -101,30 +97,28 @@ const Navbar = () => {
   return (
     <header className="navbar" ref={scope}>
       <nav className="navbar__pill">
-        <a href="#home" className="navbar__logo">
+        <Link to="/" className="navbar__logo">
           GPT<span>-Bot</span>
-        </a>
+        </Link>
         <div className="navbar__links">
           <Menu />
         </div>
         <div className="navbar__sign">
           <Sign />
         </div>
-        <div className="navbar__toggle">
+        <button
+          type="button"
+          className="navbar__toggle"
+          aria-label={toggleMenu ? "Close menu" : "Open menu"}
+          aria-expanded={toggleMenu}
+          onClick={() => setToggleMenu(!toggleMenu)}
+        >
           {toggleMenu ? (
-            <RiCloseLine
-              color="#fff"
-              size={27}
-              onClick={() => setToggleMenu(false)}
-            />
+            <RiCloseLine color="#fff" size={27} />
           ) : (
-            <RiMenu3Line
-              color="#fff"
-              size={27}
-              onClick={() => setToggleMenu(true)}
-            />
+            <RiMenu3Line color="#fff" size={27} />
           )}
-        </div>
+        </button>
       </nav>
       {toggleMenu && (
         <div className="navbar__mobile">

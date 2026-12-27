@@ -1,10 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
+import { renderAt } from "./helpers/renderAt.jsx";
 import Possibility from "../src/containers/possibility/Possibility.jsx";
 
 describe("Possibility", () => {
   it("renders the visual and copy", () => {
-    render(<Possibility />);
+    renderAt(<Possibility />);
     expect(
       screen.getByRole("img", { name: "Exploring the world with GPT-Bot" }),
     ).toBeInTheDocument();
@@ -15,7 +16,7 @@ describe("Possibility", () => {
 
   it("skips the parallax under reduced motion", () => {
     globalThis.__reducedMotion = true;
-    render(<Possibility />);
+    renderAt(<Possibility />);
     expect(
       screen.getByRole("img", { name: "Exploring the world with GPT-Bot" }),
     ).toBeInTheDocument();
