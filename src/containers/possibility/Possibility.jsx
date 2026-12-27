@@ -54,9 +54,10 @@ const Possibility = () => {
           of the time, automate your home, or simply have someone brilliant to
           talk to — GPT-Bot has you covered.
         </p>
-        <ArrowLink to="/robot" data-reveal>
-          Meet the robot
-        </ArrowLink>
+        <div className="link-row" data-reveal>
+          <ArrowLink to="/robot">Meet the robot</ArrowLink>
+          <ArrowLink to="/get-started">Request early access</ArrowLink>
+        </div>
       </div>
     </section>
   );

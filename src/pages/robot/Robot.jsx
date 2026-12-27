@@ -3,14 +3,15 @@ import { ArrowLink, FinishPicker } from "../../components";
 import { usePageTitle } from "../../lib/usePageTitle";
 import { useReveals } from "../../lib/useReveals";
 import robot from "../../assets/ai_robot.png";
-import { finishes, parts, specs } from "./robot.data";
+import { findFinish } from "../../components/finishPicker/finishes";
+import { parts, specs } from "./robot.data";
 import "./Robot.css";
 
 const Robot = () => {
   const scope = useReveals();
   const [partId, setPartId] = useState("visor");
   const [finishId, setFinishId] = useState("aurora");
-  const finish = finishes.find(({ id }) => id === finishId);
+  const finish = findFinish(finishId);
   usePageTitle("The Robot");
 
   return (
@@ -72,11 +73,7 @@ const Robot = () => {
           <p className="robot__finish-text" aria-live="polite">
             {finish.text}
           </p>
-          <FinishPicker
-            finishes={finishes}
-            value={finishId}
-            onChange={setFinishId}
-          />
+          <FinishPicker value={finishId} onChange={setFinishId} />
         </div>
         <img
           className="robot__portrait"

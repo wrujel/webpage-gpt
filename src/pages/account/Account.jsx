@@ -1,7 +1,15 @@
 import { useState } from "react";
 import { Navigate } from "react-router";
+import { ArrowLink } from "../../components";
+import { findFinish } from "../../components/finishPicker/finishes";
 import { deleteAccount, signOut, useUser } from "../../lib/accounts";
+import {
+  cancelReservation,
+  findUse,
+  getReservation,
+} from "../../lib/reservation";
 import { usePageTitle } from "../../lib/usePageTitle";
+import robot from "../../assets/ai_robot.png";
 import "./Account.css";
 
 const formatDate = (iso) =>
@@ -14,6 +22,16 @@ const Account = () => {
 
   if (!user)
     return <Navigate to="/sign-in" state={{ from: "/account" }} replace />;
+
+  // someone else may have reserved in this browser
+  const saved = getReservation();
+  const reservation = saved?.email === user.email ? saved : null;
+  const finish = reservation && findFinish(reservation.finish);
+
+  const remove = () => {
+    if (reservation) cancelReservation();
+    deleteAccount();
+  };
 
   return (
     <section className="account section__padding">
@@ -40,6 +58,39 @@ const Account = () => {
             Sign out
           </button>
         </div>
+
+        <div className="account__card">
+          <h2>Your GPT-Bot</h2>
+          {reservation ? (
+            <>
+              <dl>
+                <div>
+                  <dt>Place on the list</dt>
+                  <dd>{reservation.number.toLocaleString("en-US")}</dd>
+                </div>
+                <div>
+                  <dt>Finish</dt>
+                  <dd>{finish.name}</dd>
+                </div>
+                <div>
+                  <dt>He will help</dt>
+                  <dd>{findUse(reservation.use).name}</dd>
+                </div>
+              </dl>
+              <img
+                className="account__robot"
+                src={robot}
+                alt={`GPT-Bot in the ${finish.name} finish`}
+                style={{ filter: finish.filter }}
+              />
+            </>
+          ) : (
+            <>
+              <p>You haven&apos;t saved a place on the list yet.</p>
+              <ArrowLink to="/get-started">Save your place</ArrowLink>
+            </>
+          )}
+        </div>
       </div>
 
       <div className="account__danger">
@@ -52,7 +103,7 @@ const Account = () => {
             <button
               type="button"
               className="button--quiet button--danger"
-              onClick={deleteAccount}
+              onClick={remove}
             >
               Yes, delete it
             </button>

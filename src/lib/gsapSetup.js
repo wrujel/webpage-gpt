@@ -60,6 +60,19 @@ if (typeof window !== "undefined") {
   if (document.fonts?.ready) {
     document.fonts.ready.then(() => ScrollTrigger.refresh());
   }
+
+  // A refresh takes pinned sections out of the page and puts them back, which
+  // blurs whatever is focused inside — like the hero's email field when an
+  // on-screen keyboard resizes the window.
+  let focused = null;
+  ScrollTrigger.addEventListener("refreshInit", () => {
+    focused = document.activeElement;
+  });
+  ScrollTrigger.addEventListener("refresh", () => {
+    if (focused !== document.activeElement) {
+      focused.focus({ preventScroll: true });
+    }
+  });
 }
 
 export { gsap, ScrollTrigger, SplitText, useGSAP };

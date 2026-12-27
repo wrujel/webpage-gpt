@@ -48,9 +48,10 @@ const Features = () => {
           The Future is Now and You Just Need to Realize It. Step into the
           Future Today and Make it Happen.
         </h2>
-        <ArrowLink to="/case-studies" data-reveal>
-          Read the case studies
-        </ArrowLink>
+        <div className="link-row" data-reveal>
+          <ArrowLink to="/case-studies">Read the case studies</ArrowLink>
+          <ArrowLink to="/get-started">Request early access</ArrowLink>
+        </div>
       </div>
 
       <div className="features__grid" data-reveal-group>

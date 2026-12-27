@@ -1,6 +1,9 @@
 import { Suspense, lazy, useRef } from "react";
 import PropTypes from "prop-types";
+import { useNavigate } from "react-router";
 import { gsap, useGSAP, SplitText, isReducedMotion } from "../../lib/gsapSetup";
+import { useForm } from "../../lib/useForm";
+import { checkEmail } from "../../lib/validation";
 import people from "../../assets/people.png";
 import robot from "../../assets/ai_robot.png";
 import "./Main.css";
@@ -17,6 +20,15 @@ const phrases = [
 
 const Main = ({ booted }) => {
   const scope = useRef(null);
+  const navigate = useNavigate();
+  const { field, submit } = useForm({
+    initial: { email: "" },
+    checks: { email: checkEmail },
+    // handed over in memory, so the address never shows up in the URL
+    onSubmit: ({ email }) =>
+      navigate("/get-started", { state: { email: email.trim() } }),
+  });
+  const { error: emailError, ...emailField } = field("email");
 
   // intro reveal + ambient life — starts when the preloader curtain lifts
   useGSAP(
@@ -184,14 +196,21 @@ const Main = ({ booted }) => {
             answering questions, drafting ideas and getting things done before
             you even ask. Say hi and see what he can do.
           </p>
-          <form className="hero__form" onSubmit={(e) => e.preventDefault()}>
+          <form className="hero__form" onSubmit={submit} noValidate>
             <input
+              {...emailField}
               type="email"
+              autoComplete="email"
               placeholder="Your Email Address"
               aria-label="Email address"
+              aria-invalid={Boolean(emailError)}
+              aria-describedby="hero-email-error"
             />
             <button type="submit">Get Started</button>
           </form>
+          <p className="hero__form-error form-error" id="hero-email-error">
+            {emailError}
+          </p>
           <div className="hero__people">
             <img src={people} alt="People who requested access" />
             <span>

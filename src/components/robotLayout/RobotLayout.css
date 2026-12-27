@@ -1,51 +1,52 @@
-.auth {
+.robot-layout.section__padding {
   min-height: 100vh;
-  padding-top: 9rem;
+  padding-top: 10rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
+  align-items: start; /* the form keeps its place when its length changes */
   gap: 4rem;
 }
 
-.auth__panel {
+.robot-layout__panel {
   width: min(100%, 28rem);
   justify-self: center;
 }
 
-.auth__intro {
+.robot-layout__intro {
   margin-block: 1.25rem 2.25rem;
   line-height: 1.7;
 }
 
-.auth__intro a {
+.robot-layout__intro a {
   font-weight: 600;
   color: var(--color-heading);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
 
-.auth__form {
+.form {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-.auth__note {
+.form-note {
   font-size: 0.85rem;
   line-height: 1.6;
 }
 
-.auth__visual {
-  position: relative;
+.robot-layout__visual {
+  position: sticky;
+  top: 8rem;
   justify-self: center;
 }
 
-.auth__visual img {
+.robot-layout__visual img {
   height: min(68vh, 600px);
-  filter: drop-shadow(0 0 60px rgba(178, 107, 255, 0.3));
+  transition: filter 0.5s ease;
 }
 
-.auth__bubble {
+.robot-layout__bubble {
   position: absolute;
   top: 40%;
   left: 62%;
@@ -63,12 +64,13 @@
 
 /* the form is the page on small screens */
 @media screen and (max-width: 900px) {
-  .auth {
+  .robot-layout.section__padding {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
+    padding-top: 8rem;
   }
 
-  .auth__visual {
+  .robot-layout__visual {
     display: none;
   }
 }

@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Link } from "react-router";
 import { gsap, useGSAP, reveals, isReducedMotion } from "../../lib/gsapSetup";
 import "./CTA.css";
 
@@ -42,9 +43,9 @@ const Cta = () => {
           <p>Request Early Access to Get Started</p>
           <h3>Register today &amp; be the first to bring GPT-Bot home</h3>
         </div>
-        <button type="button" className="cta__btn">
+        <Link to="/get-started" className="cta__btn">
           Get Started
-        </button>
+        </Link>
       </div>
     </section>
   );

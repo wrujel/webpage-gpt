@@ -17,7 +17,7 @@ describe("App", () => {
       screen.getByRole("heading", { name: /Say hi to GPT-Bot/i }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Request Early Access" }),
+      screen.getByRole("link", { name: "Request Early Access" }),
     ).toBeInTheDocument();
     expect(document.title).toBe("GPT-Bot — Your Floating AI Assistant");
   });

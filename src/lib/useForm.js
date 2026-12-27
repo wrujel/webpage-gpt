@@ -48,5 +48,5 @@ export function useForm({ initial, checks, onSubmit }) {
     setPending(false);
   };
 
-  return { field, submit, pending, formError: errors.form };
+  return { field, submit, pending, values, formError: errors.form };
 }

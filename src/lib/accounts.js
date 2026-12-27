@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { readJson, writeJson } from "./storage";
 
 /**
  * Simulated accounts. Everything stays in this browser's localStorage and
@@ -15,18 +16,10 @@ export class AccountError extends Error {
   }
 }
 
-const read = (key) => {
-  try {
-    return JSON.parse(localStorage.getItem(key));
-  } catch {
-    return null; // storage blocked, or edited by hand
-  }
-};
-const readAccounts = () => read(ACCOUNTS_KEY) ?? {};
-const write = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+const readAccounts = () => readJson(ACCOUNTS_KEY) ?? {};
 
 const loadUser = () => {
-  const account = readAccounts()[read(SESSION_KEY)];
+  const account = readAccounts()[readJson(SESSION_KEY)];
   if (!account) return null;
   const { name, email, createdAt } = account;
   return { name, email, createdAt };
@@ -91,11 +84,11 @@ export async function signUp({ name, email, password }) {
   const hash = await hashPassword(password, salt);
   const createdAt = new Date().toISOString();
 
-  write(ACCOUNTS_KEY, {
+  writeJson(ACCOUNTS_KEY, {
     ...readAccounts(),
     [id]: { name: name.trim(), email: id, salt, hash, createdAt },
   });
-  write(SESSION_KEY, id);
+  writeJson(SESSION_KEY, id);
   refresh();
 }
 
@@ -108,7 +101,7 @@ export async function signIn({ email, password }) {
     // doesn't say which of the two is wrong
     throw new AccountError("form", "That email and password don't match.");
   }
-  write(SESSION_KEY, id);
+  writeJson(SESSION_KEY, id);
   refresh();
 }
 
@@ -121,6 +114,6 @@ export function signOut() {
 export function deleteAccount() {
   const accounts = readAccounts();
   delete accounts[user.email];
-  write(ACCOUNTS_KEY, accounts);
+  writeJson(ACCOUNTS_KEY, accounts);
   signOut();
 }

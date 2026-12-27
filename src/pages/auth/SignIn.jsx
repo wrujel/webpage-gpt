@@ -1,10 +1,9 @@
 import { Link, Navigate, useLocation } from "react-router";
-import { TextField } from "../../components";
+import { RobotLayout, TextField } from "../../components";
 import { signIn, useUser } from "../../lib/accounts";
 import { useForm } from "../../lib/useForm";
 import { usePageTitle } from "../../lib/usePageTitle";
 import { checkEmail, checkPassword } from "../../lib/validation";
-import AuthLayout from "./AuthLayout";
 
 const SignIn = () => {
   const { state } = useLocation();
@@ -19,7 +18,7 @@ const SignIn = () => {
   if (user) return <Navigate to={state?.from ?? "/account"} replace />;
 
   return (
-    <AuthLayout
+    <RobotLayout
       title="Welcome back"
       intro={
         <>
@@ -31,7 +30,7 @@ const SignIn = () => {
       }
       says="There you are. I kept your spot warm."
     >
-      <form className="auth__form" onSubmit={submit} noValidate>
+      <form className="form" onSubmit={submit} noValidate>
         <TextField
           {...field("email")}
           label="Email"
@@ -53,7 +52,7 @@ const SignIn = () => {
           Sign in
         </button>
       </form>
-    </AuthLayout>
+    </RobotLayout>
   );
 };
 

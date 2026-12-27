@@ -1,6 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
 :root {
+  color-scheme: dark; /* native radios, autofill and the like */
+
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "Manrope", sans-serif;
 
