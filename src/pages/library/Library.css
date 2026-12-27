@@ -1,0 +1,49 @@
+.library__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.library__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.library__topics button {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.library__topics button:hover {
+  color: var(--color-heading);
+}
+
+.library__topics button[aria-pressed="true"] {
+  border-color: var(--accent-violet);
+  color: var(--color-heading);
+}
+
+.library__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem;
+}
+
+/* the cards are sized for the landing filmstrip by default */
+.library__grid .article {
+  width: 100%;
+}
+
+.library__grid .article::before {
+  content: none;
+}

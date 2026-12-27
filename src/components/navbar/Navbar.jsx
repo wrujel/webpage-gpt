@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import { RiMenu3Line, RiCloseLine } from "react-icons/ri";
 import {
   gsap,
@@ -13,19 +13,19 @@ const Menu = () => (
   <>
     <ul>
       <li>
-        <Link to="/">Home</Link>
+        <NavLink to="/">Home</NavLink>
       </li>
       <li>
-        <Link to="/#info">What is GPT-Bot</Link>
+        <NavLink to="/about">What is GPT-Bot</NavLink>
       </li>
       <li>
-        <Link to="/#possibility">The Robot</Link>
+        <NavLink to="/robot">The Robot</NavLink>
       </li>
       <li>
-        <Link to="/#features">Case Studies</Link>
+        <NavLink to="/case-studies">Case Studies</NavLink>
       </li>
       <li>
-        <Link to="/#blog">Library</Link>
+        <NavLink to="/library">Library</NavLink>
       </li>
     </ul>
   </>

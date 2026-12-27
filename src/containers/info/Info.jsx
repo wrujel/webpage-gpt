@@ -1,6 +1,5 @@
 import { useRef } from "react";
-import { Link } from "react-router";
-import { Feature } from "../../components";
+import { ArrowLink, Feature } from "../../components";
 import { useGSAP, reveals } from "../../lib/gsapSetup";
 import "./Info.css";
 
@@ -23,10 +22,10 @@ const Info = () => {
           <h2 className="info__heading" data-split>
             The possibilities are beyond your imagination
           </h2>
-          <Link className="info__link" to="/#blog" data-reveal>
-            Explore The Library
-            <span aria-hidden="true">&rarr;</span>
-          </Link>
+          <div className="link-row" data-reveal>
+            <ArrowLink to="/about">Read his story</ArrowLink>
+            <ArrowLink to="/library">Explore The Library</ArrowLink>
+          </div>
         </div>
 
         <div className="info__cards" data-reveal-group>

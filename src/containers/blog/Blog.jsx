@@ -1,46 +1,13 @@
 import { useRef } from "react";
-import { Article } from "../../components";
+import { Article, ArrowLink } from "../../components";
 import {
   gsap,
   useGSAP,
   reveals,
   isReducedMotion,
 } from "../../lib/gsapSetup";
-import { blog01, blog02, blog03, blog04, blog05 } from "./blog.data";
+import { articles } from "./blog.data";
 import "./Blog.css";
-
-const articles = [
-  {
-    id: 1,
-    imgUrl: blog01,
-    date: "2026-07-08",
-    title: "Inside GPT-Bot: How We Taught a Robot to Float",
-  },
-  {
-    id: 2,
-    imgUrl: blog02,
-    date: "2026-07-01",
-    title: "A Day With GPT-Bot: Your Assistant From Morning to Night",
-  },
-  {
-    id: 3,
-    imgUrl: blog03,
-    date: "2026-07-15",
-    title: "Voice, Vision and Personality: The Tech Behind GPT-Bot",
-  },
-  {
-    id: 4,
-    imgUrl: blog04,
-    date: "2026-07-22",
-    title: "Why Floating Robots Are the Future of Home AI",
-  },
-  {
-    id: 5,
-    imgUrl: blog05,
-    date: "2026-07-29",
-    title: "GPT-Bot in the Classroom: Tutoring, Reimagined",
-  },
-];
 
 const Blog = () => {
   const scope = useRef(null);
@@ -87,6 +54,9 @@ const Blog = () => {
             Library
           </p>
           <h2 data-split>A lot is happening, We are blogging about it.</h2>
+          <ArrowLink to="/library" data-reveal>
+            Browse the library
+          </ArrowLink>
           <div className="blog__progress" aria-hidden="true">
             <div className="blog__progress-fill" />
           </div>
@@ -94,12 +64,7 @@ const Blog = () => {
 
         <div className="blog__track">
           {articles.map((article) => (
-            <Article
-              key={article.id}
-              imgUrl={article.imgUrl}
-              date={article.date}
-              title={article.title}
-            />
+            <Article key={article.slug} {...article} />
           ))}
         </div>
       </div>

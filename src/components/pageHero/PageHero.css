@@ -1,0 +1,43 @@
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    60rem 32rem at 82% 0%,
+    rgba(178, 107, 255, 0.16),
+    transparent 70%
+  );
+}
+
+.page-hero .floor {
+  height: 20rem;
+}
+
+.page-hero__inner {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 8rem, 1440px);
+  margin-inline: auto;
+  padding-block: 11rem 6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+
+.page-hero .page-hero__title {
+  max-width: 62rem;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.page-hero__intro {
+  max-width: 40rem;
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+@media screen and (max-width: 768px) {
+  .page-hero__inner {
+    width: min(100% - 3rem, 1440px);
+    padding-block: 8rem 4rem;
+  }
+}

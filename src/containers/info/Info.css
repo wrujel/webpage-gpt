@@ -38,30 +38,6 @@
   color: var(--color-heading);
 }
 
-.info__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  background: var(--gradient-text);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.info__link span {
-  -webkit-text-fill-color: var(--accent-ember);
-  transition: transform 0.25s ease;
-}
-
-.info__link:hover span {
-  transform: translateX(6px);
-}
-
 .info__cards {
   display: flex;
   flex-direction: column;
