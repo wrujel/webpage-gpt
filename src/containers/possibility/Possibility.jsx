@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Link } from "react-router";
+import { ArrowLink } from "../../components";
 import {
   gsap,
   useGSAP,
@@ -54,10 +54,9 @@ const Possibility = () => {
           of the time, automate your home, or simply have someone brilliant to
           talk to — GPT-Bot has you covered.
         </p>
-        <Link className="possibility__link" to="/#blog" data-reveal>
-          Request Early Access to Get Started
-          <span aria-hidden="true">&rarr;</span>
-        </Link>
+        <ArrowLink to="/robot" data-reveal>
+          Meet the robot
+        </ArrowLink>
       </div>
     </section>
   );

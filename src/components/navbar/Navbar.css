@@ -52,7 +52,8 @@
   transition: color 0.25s ease;
 }
 
-.navbar__links a:hover {
+.navbar__links a:hover,
+.navbar__links a.active {
   color: var(--color-heading);
 }
 

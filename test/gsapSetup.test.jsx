@@ -39,6 +39,21 @@ describe("reveals", () => {
     expect(() => reveals(root)).not.toThrow();
     root.remove();
   });
+
+  it("gives a heading its plain text back once it has played", () => {
+    const root = document.createElement("div");
+    root.innerHTML = "<h2 data-split>A heading with words</h2>";
+    document.body.appendChild(root);
+    reveals(root);
+
+    const heading = root.firstChild;
+    expect(heading.children.length).toBeGreaterThan(0);
+    ScrollTrigger.getAll()
+      .find(({ trigger }) => trigger === heading)
+      .animation.progress(1);
+    expect(heading.innerHTML).toBe("A heading with words");
+    root.remove();
+  });
 });
 
 describe("module lifecycle", () => {

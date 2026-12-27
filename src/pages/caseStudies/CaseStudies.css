@@ -1,0 +1,164 @@
+.cases__client {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.cases__client strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.cases__featured {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  border: 1px solid var(--color-line);
+  border-radius: 28px;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.cases__featured-copy {
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  line-height: 1.8;
+}
+
+.cases__featured-copy > p {
+  max-width: 40rem;
+}
+
+.cases__featured figure {
+  margin-top: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.cases__featured blockquote {
+  max-width: 34rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--color-heading);
+}
+
+.cases__featured blockquote::before {
+  content: open-quote;
+}
+
+.cases__featured blockquote::after {
+  content: close-quote;
+}
+
+.cases__featured figcaption {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.cases__results {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    160deg,
+    rgba(178, 107, 255, 0.2),
+    rgba(255, 123, 84, 0.14)
+  );
+}
+
+/* value above its label, while the markup keeps term → definition */
+.cases__results div {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2rem 2.5rem;
+}
+
+.cases__results div + div {
+  border-top: 1px solid var(--color-line);
+}
+
+.cases__results dt {
+  color: var(--color-heading);
+}
+
+.cases__results dd {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-heading);
+}
+
+.cases__item {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
+  gap: 3rem;
+  padding-block: 3rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.cases__item h2 {
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-heading);
+}
+
+.cases__item div p {
+  max-width: 40rem;
+  line-height: 1.8;
+}
+
+.cases__result {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.cases__result strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent-ember);
+}
+
+.cases__note {
+  margin-bottom: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.85rem;
+}
+
+@media screen and (max-width: 900px) {
+  .cases__featured,
+  .cases__item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cases__item {
+    gap: 1.5rem;
+  }
+
+  .cases__featured-copy {
+    padding: 2.5rem 1.75rem;
+  }
+
+  .cases__results div {
+    padding: 1.75rem;
+  }
+}

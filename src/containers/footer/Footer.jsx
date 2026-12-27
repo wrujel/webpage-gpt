@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Link } from "react-router";
 import { useGSAP, reveals } from "../../lib/gsapSetup";
 import "./Footer.css";
 
@@ -40,8 +41,12 @@ const Footer = () => {
           <div className="footer__section">
             <span>Company</span>
             <ul>
-              <li>About us</li>
-              <li>News</li>
+              <li>
+                <Link to="/about">About us</Link>
+              </li>
+              <li>
+                <Link to="/library">News</Link>
+              </li>
               <li>Our Charter</li>
               <li>Security</li>
               <li>Residency</li>

@@ -1,0 +1,167 @@
+.robot__hero {
+  min-height: 100vh;
+  padding-top: 9rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4rem;
+}
+
+.robot__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+
+.robot__intro h1 {
+  font-size: clamp(2.5rem, 5vw, 4.75rem);
+}
+
+.robot__lead {
+  max-width: 32rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.robot__parts {
+  width: min(100%, 34rem);
+}
+
+.robot__parts li {
+  border-top: 1px solid var(--color-line);
+}
+
+.robot__parts button {
+  width: 100%;
+  padding-block: 0.9rem;
+  background: none;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--color-text);
+  transition: color 0.25s ease;
+}
+
+.robot__parts button:hover,
+.robot__parts button[aria-expanded="true"] {
+  color: var(--color-heading);
+}
+
+.robot__parts p {
+  padding-bottom: 1.25rem;
+  line-height: 1.7;
+}
+
+/* shrink-wraps the image, so the dots' percentages match it */
+.robot__figure {
+  position: relative;
+  justify-self: center;
+}
+
+.robot__figure img {
+  height: min(80vh, 760px);
+  transition: filter 0.5s ease;
+}
+
+.robot__dot {
+  position: absolute;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -1.375rem 0 0 -1.375rem;
+  border-radius: 50%;
+  background: none;
+}
+
+.robot__dot::before {
+  content: "";
+  position: absolute;
+  inset: 0.9rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 5px rgba(5, 5, 6, 0.45);
+  transition: inset 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.robot__dot:hover::before {
+  inset: 0.75rem;
+}
+
+.robot__dot--on::before {
+  inset: 0.7rem;
+  background: var(--accent-ember);
+  box-shadow: 0 0 0 6px rgba(255, 123, 84, 0.35);
+}
+
+.robot__finish {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 4rem;
+}
+
+.robot__finish-text {
+  margin-block: 1.75rem 2.5rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.robot__portrait {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 12%;
+  border: 1px solid var(--color-line);
+  border-radius: 28px;
+  background: var(--color-surface);
+  transition: filter 0.5s ease;
+}
+
+.robot__specs {
+  margin-block: 3rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4rem;
+}
+
+.robot__specs div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.robot__specs dd {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: right;
+  color: var(--color-heading);
+}
+
+@media screen and (max-width: 900px) {
+  .robot__hero,
+  .robot__finish {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .robot__hero {
+    padding-top: 8rem;
+  }
+
+  .robot__figure {
+    order: -1;
+  }
+
+  .robot__figure img {
+    height: 56vh;
+  }
+
+  .robot__specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

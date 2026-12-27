@@ -1,4 +1,4 @@
-import { Fragment, Suspense, useEffect, useState } from "react";
+import { Fragment, Suspense, lazy, useEffect, useState } from "react";
 import { Route, Routes, useLocation } from "react-router";
 import { Footer } from "./containers";
 import { Navbar, Preloader, RouteScroll } from "./components";
@@ -6,6 +6,12 @@ import { startSmoothScroll } from "./lib/smoothScroll";
 import Home from "./pages/home/Home";
 import NotFound from "./pages/notFound/NotFound";
 import "./App.css";
+
+const About = lazy(() => import("./pages/about/About"));
+const Robot = lazy(() => import("./pages/robot/Robot"));
+const CaseStudies = lazy(() => import("./pages/caseStudies/CaseStudies"));
+const Library = lazy(() => import("./pages/library/Library"));
+const LibraryArticle = lazy(() => import("./pages/library/LibraryArticle"));
 
 const App = () => {
   const { pathname } = useLocation();
@@ -25,6 +31,11 @@ const App = () => {
           <Fragment key={pathname}>
             <Routes>
               <Route path="/" element={<Home booted={booted} />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/robot" element={<Robot />} />
+              <Route path="/case-studies" element={<CaseStudies />} />
+              <Route path="/library" element={<Library />} />
+              <Route path="/library/:slug" element={<LibraryArticle />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <RouteScroll />

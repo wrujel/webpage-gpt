@@ -27,6 +27,8 @@ export function reveals(root) {
       ease: "power4.out",
       stagger: 0.09,
       scrollTrigger: { trigger: el, start: "top 88%" },
+      // plain text again, so the heading re-wraps when the window resizes
+      onComplete: () => split.revert(),
     });
   });
 

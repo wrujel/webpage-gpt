@@ -5,3 +5,7 @@ export { default as Feature } from "./feature/Feature";
 export { default as Navbar } from "./navbar/Navbar";
 export { default as Preloader } from "./preloader/Preloader";
 export { default as RouteScroll } from "./routeScroll/RouteScroll";
+export { default as ArrowLink } from "./arrowLink/ArrowLink";
+export { default as PageHero } from "./pageHero/PageHero";
+export { default as Faq } from "./faq/Faq";
+export { default as FinishPicker } from "./finishPicker/FinishPicker";
