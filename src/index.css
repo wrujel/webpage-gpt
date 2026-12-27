@@ -56,6 +56,11 @@ input {
   outline: none;
 }
 
+/* when scrolled to: clear of the navbar, with room for an error below */
+input {
+  scroll-margin-block: 8rem 5rem;
+}
+
 button {
   cursor: pointer;
 }

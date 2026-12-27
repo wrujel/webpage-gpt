@@ -26,7 +26,10 @@ export function useForm({ initial, checks, onSubmit }) {
     const form = event.currentTarget;
     const fail = (name, message) => {
       setErrors({ [name]: message });
-      form.elements[name]?.focus();
+      const input = form.elements[name];
+      input?.focus();
+      // it may already have had focus, and then focusing doesn't scroll
+      input?.scrollIntoView({ block: "nearest" });
     };
 
     const found = Object.entries(checks)

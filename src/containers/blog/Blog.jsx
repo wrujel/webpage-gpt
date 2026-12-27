@@ -53,10 +53,12 @@ const Blog = () => {
           <p className="eyebrow" data-reveal>
             Library
           </p>
-          <h2 data-split>A lot is happening, We are blogging about it.</h2>
-          <ArrowLink to="/library" data-reveal>
-            Browse the library
-          </ArrowLink>
+          <div className="blog__title">
+            <h2 data-split>A lot is happening, We are blogging about it.</h2>
+            <ArrowLink to="/library" data-reveal>
+              Browse the library
+            </ArrowLink>
+          </div>
           <div className="blog__progress" aria-hidden="true">
             <div className="blog__progress-fill" />
           </div>

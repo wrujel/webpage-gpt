@@ -24,8 +24,9 @@ if (typeof window !== "undefined") {
     dispatchEvent: () => false,
   });
 
-  // jsdom only logs "not implemented" for scrollTo, and has no ResizeObserver
+  // jsdom has no working scrollTo, scrollIntoView or ResizeObserver
   window.scrollTo = () => {};
+  Element.prototype.scrollIntoView = () => {};
   window.ResizeObserver = class {
     observe() {}
     unobserve() {}
